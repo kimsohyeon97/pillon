@@ -1,0 +1,17 @@
+import 'package:flutter/material.dart';
+
+class AppColors {
+  // 바탕
+  static const background = Color.fromARGB(255, 239, 240, 242); // 화면 바탕
+  static const surface = Color(0xFFFCFCFD); // 카드
+  static const tabBar = Color(0xFFFFFFFF); // 하단 탭 배경
+
+  // 버튼 / 칩
+  static const primary = Color(0xFF4E5056); // 버튼 글자, 선택 테두리
+  static const fill = Color(0xFFF1F2F3); // 작은 버튼 배경
+
+  // 글자
+  static const textMain = Color(0xFF191E27); // 기본 글자
+  static const textSub = Color(0xFF6B7481); // 흐린 글자
+  static const tabItem = Color(0xFF34373D); // 하단 탭 아이콘/글자
+}

@@ -49,3 +49,6 @@ app.*.map.json
 
 # 비밀 키 파일
 .env
+
+# 연습용 파일
+example.dart
