@@ -1,3 +1,5 @@
+// 통계 탭 화면 (마일스톤 8에서 만듦)
+
 import 'package:flutter/material.dart';
 
 class AdherenceScreen extends StatefulWidget {

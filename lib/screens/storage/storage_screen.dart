@@ -1,3 +1,5 @@
+// 보관함 탭: 등록한 약 목록과 "+ 약 추가" 버튼
+
 import 'package:flutter/material.dart';
 
 import '../../theme/app_colors.dart';
@@ -5,6 +7,7 @@ import '../../utils/drug_name.dart';
 import '../../utils/schedule_labels.dart';
 import '../../models/sample_medicine.dart';
 import '../../widgets/common/app_button.dart';
+import '../../screens/storage/add_medicine_screen.dart';
 
 // 화면에 보여 줄 예시 약 목록
 const _sampleMedicines = [
@@ -51,11 +54,16 @@ class StorageScreen extends StatelessWidget {
           ),
         ),
       ),
+      // 누르면 약 추가 화면으로 이동
       floatingActionButton: AppButton(
         label: '약 추가',
         icon: Icons.add_rounded,
         expand: false,
-        onTap: () {},
+        onTap: () {
+          Navigator.of(
+            context,
+          ).push(MaterialPageRoute(builder: (_) => const AddMedicineScreen()));
+        },
       ),
       // 약이 없으면 안내 글자, 있으면 약 목록
       body: _sampleMedicines.isEmpty
@@ -103,46 +111,54 @@ class _MedicineRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-      child: Row(
-        children: [
-          // 약 이미지 자리
-          SizedBox(
-            width: 44,
-            height: 44,
-            child: Image.asset(
-              'assets/images/pill_round_white.png',
-              fit: BoxFit.contain,
+    // 줄을 누르면 수정 화면으로 이동
+    return InkWell(
+      onTap: () {
+        Navigator.of(context).push(
+          MaterialPageRoute(builder: (_) => AddMedicineScreen(existing: item)),
+        );
+      },
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+        child: Row(
+          children: [
+            // 약 이미지 자리
+            SizedBox(
+              width: 44,
+              height: 44,
+              child: Image.asset(
+                'assets/images/pill_round_white.png',
+                fit: BoxFit.contain,
+              ),
             ),
-          ),
-          const SizedBox(width: 14),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  shortDrugName(item.name),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w600,
-                    color: AppColors.textMain,
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    shortDrugName(item.name),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.textMain,
+                    ),
                   ),
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  medicineSummary(item),
-                  style: const TextStyle(
-                    fontSize: 13,
-                    color: AppColors.textSub,
+                  const SizedBox(height: 2),
+                  Text(
+                    medicineSummary(item),
+                    style: const TextStyle(
+                      fontSize: 13,
+                      color: AppColors.textSub,
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

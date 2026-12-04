@@ -1,4 +1,4 @@
-// 보관함 화면에 보여 줄 예시 약
+// 보관함 화면에 보여 줄 예시 약 (마일스톤 9에서 DB로 바꾸면 지움)
 class SampleMedicine {
   const SampleMedicine({
     required this.name,

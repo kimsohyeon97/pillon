@@ -1,3 +1,5 @@
+// 앱 전체에서 같이 쓰는 색과 크기 모음
+
 import 'package:flutter/material.dart';
 
 class AppColors {

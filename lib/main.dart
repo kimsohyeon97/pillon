@@ -1,3 +1,5 @@
+// 앱 시작점. 한국어 설정과 앱 전체 테마를 정하고 첫 화면(RootScreen)을 띄움
+
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
@@ -36,7 +38,7 @@ class MyApp extends StatelessWidget {
         splashFactory: NoSplash.splashFactory, // 누를 때 물결 효과 없앰
         highlightColor: AppColors.fill,
       ),
-      home: const RootScreen(),
+      home: const RootScreen(), // 첫 화면: 하단 탭 3개
     );
   }
 }
