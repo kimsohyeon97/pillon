@@ -19,6 +19,9 @@ class AppColors {
   static const textSub = Color(0xFF6B7481); // 흐린 글자
   static const tabItem = Color(0xFF34373D); // 하단 탭 아이콘/글자
 
+  // 선
+  static const line = Color(0xFFF1F1F3);
+
   // 크기
   static const double screenMargin = 12; // 카드 좌우 여백
   static const double cardGap = 10; // 카드 사이 간격
